@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>POST TITLE · My Blog</title>
+  <link rel="stylesheet" href="../style.css" />
+
+  <!--
+    PICK ONE (or both) and delete the other:
+
+    ── MATH POST (LaTeX via MathJax) ──────────────────────────────────
+  -->
+  <script>
+    MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+  <!--
+    ── CODE POST (syntax highlighting via highlight.js) ────────────────
+  -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="../index.html" class="nav-brand">∂ myblog</a>
+      <div class="nav-links">
+        <a href="../index.html">Posts</a>
+        <a href="../about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">← All posts</a>
+
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-date">Month DD, YYYY</span>
+        <span class="post-tags">
+          <span class="tag">tag1</span>
+          <span class="tag">tag2</span>
+        </span>
+      </div>
+      <h1>Post Title Here</h1>
+    </div>
+
+    <div class="prose">
+
+      <p>Your introduction paragraph goes here.</p>
+
+      <h2>Section Heading</h2>
+
+      <p>Body text. Inline math like $e^{i\pi} + 1 = 0$ renders automatically.</p>
+
+      <!-- Display math block -->
+      <div class="math-block">
+        $$\int_{-\infty}^{\infty} e^{-x^2}\, dx = \sqrt{\pi}$$
+      </div>
+
+      <!-- Code block (language-python, language-javascript, language-cpp, etc.) -->
+      <span class="code-file">example.py</span>
+<pre><code class="language-python">def hello():
+    print("Hello, world!")
+</code></pre>
+
+      <hr />
+
+      <p>Closing thoughts or "next post" link.</p>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Built with plain HTML · Hosted on GitHub Pages</p>
+  </footer>
+
+</body>
+</html>

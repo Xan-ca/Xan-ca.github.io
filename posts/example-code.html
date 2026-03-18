@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Binary Search · My Blog</title>
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Highlight.js for syntax highlighting -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="../index.html" class="nav-brand">∂ myblog</a>
+      <div class="nav-links">
+        <a href="../index.html">Posts</a>
+        <a href="../about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">← All posts</a>
+
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-date">May 28, 2025</span>
+        <span class="post-tags">
+          <span class="tag">python</span>
+          <span class="tag">algorithms</span>
+        </span>
+      </div>
+      <h1>Binary Search: Iterative vs Recursive</h1>
+    </div>
+
+    <div class="prose">
+
+      <p>
+        Binary search is a classic algorithm for finding a target value in a
+        <strong>sorted</strong> array in <em>O(log n)</em> time. Let's look at both the iterative
+        and recursive approaches, compare them, and make sure we handle edge cases correctly.
+      </p>
+
+      <h2>The Idea</h2>
+
+      <p>
+        At each step, compare the target to the middle element of the current search range.
+        If they match — done. If the target is smaller, search the left half; if larger, search
+        the right half. Repeat until found or the range is empty.
+      </p>
+
+      <h2>Iterative Implementation</h2>
+
+      <span class="code-file">binary_search.py</span>
+<pre><code class="language-cpp">def binary_search(arr: list, target: int) -> int:
+    """
+    Returns the index of target in arr, or -1 if not found.
+    arr must be sorted in ascending order.
+    """
+    lo, hi = 0, len(arr) - 1
+
+    while lo <= hi:
+        mid = lo + (hi - lo) // 2   # avoids overflow vs (lo + hi) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+
+    return -1
+</code></pre>
+
+      <h2>Recursive Implementation</h2>
+
+<pre><code class="language-python">def binary_search_rec(arr: list, target: int,
+                       lo: int = 0, hi: int = None) -> int:
+    if hi is None:
+        hi = len(arr) - 1
+
+    if lo > hi:
+        return -1                    # base case: not found
+
+    mid = lo + (hi - lo) // 2
+
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] < target:
+        return binary_search_rec(arr, target, mid + 1, hi)
+    else:
+        return binary_search_rec(arr, target, lo, mid - 1)
+</code>
+</pre>
+
+      <h2>Complexity</h2>
+
+      <p>Both versions share the same complexity profile:</p>
+
+      <ul>
+        <li><strong>Time:</strong> O(log n) — the search space halves every step.</li>
+        <li><strong>Space (iterative):</strong> O(1) — just a few pointers.</li>
+        <li><strong>Space (recursive):</strong> O(log n) — call stack depth.</li>
+      </ul>
+
+      <p>
+        For most practical purposes, prefer the iterative version — it avoids stack overhead and
+        is safe for very large arrays where recursion depth limits could be hit.
+      </p>
+
+      <h2>Edge Cases to Watch</h2>
+
+      <ul>
+        <li>Empty array → <code>lo &gt; hi</code> immediately, returns <code>-1</code>. ✓</li>
+        <li>Single element → checked once at <code>mid = 0</code>. ✓</li>
+        <li>Target not in array → loop/recursion terminates gracefully. ✓</li>
+        <li>Duplicates → returns <em>one</em> matching index, not necessarily the first.</li>
+      </ul>
+
+      <blockquote>
+        If you need the <em>leftmost</em> occurrence of a duplicate, use the "find lower bound"
+        variant: when <code>arr[mid] == target</code>, don't return — set <code>hi = mid - 1</code>
+        and keep going.
+      </blockquote>
+
+      <h2>Quick Test</h2>
+
+<pre><code class="language-python">arr = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+
+print(binary_search(arr, 23))   # → 5
+print(binary_search(arr, 10))   # → -1
+print(binary_search(arr, 2))    # → 0  (first element)
+print(binary_search(arr, 91))   # → 9  (last element)
+</code></pre>
+
+      <hr />
+
+      <p>
+        Next: we'll extend this to search in a rotated sorted array — a common interview variant.
+      </p>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Built with plain HTML · Hosted on GitHub Pages</p>
+  </footer>
+
+</body>
+</html>

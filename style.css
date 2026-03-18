@@ -1,0 +1,328 @@
+/* =============================================
+   ROOT & RESET
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #fafaf8;
+  --surface:   #ffffff;
+  --border:    #e8e5df;
+  --text:      #1a1a18;
+  --muted:     #6b6860;
+  --accent:    #2a5caa;
+  --accent-h:  #1d4280;
+  --tag-bg:    #eef2fa;
+  --tag-text:  #2a5caa;
+  --code-bg:   #f4f4f0;
+  --mono:      'JetBrains Mono', monospace;
+  --serif:     'Lora', Georgia, serif;
+  --sans:      'Inter', sans-serif;
+  --max-w:     680px;
+  --max-w-post:660px;
+}
+
+html { font-size: 17px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-h); }
+
+/* =============================================
+   NAV
+   ============================================= */
+header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.nav {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.nav-brand:hover { color: var(--accent); }
+
+.nav-links { display: flex; gap: 1.5rem; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); font-weight: 500; transition: color 0.15s; }
+.nav-links a:hover,
+.nav-links a.active { color: var(--text); }
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  flex: 1;
+}
+
+/* =============================================
+   HERO (index)
+   ============================================= */
+.hero {
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* =============================================
+   POST LIST (index)
+   ============================================= */
+.post-list { display: flex; flex-direction: column; gap: 0; }
+
+.post-card {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.post-tags { display: flex; gap: 0.35rem; }
+
+.tag {
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px;
+}
+
+.post-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.post-title a { color: var(--text); }
+.post-title a:hover { color: var(--accent); }
+
+.post-excerpt {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin-bottom: 0.75rem;
+}
+
+.read-more {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.read-more:hover { color: var(--accent-h); }
+
+/* =============================================
+   POST PAGE
+   ============================================= */
+.post-header {
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+
+.post-header .post-meta { margin-bottom: 0.75rem; }
+
+.post-header h1 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* =============================================
+   PROSE (post body)
+   ============================================= */
+.prose { max-width: var(--max-w-post); }
+
+.prose h2 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 2.25rem 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.prose h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.prose p { margin-bottom: 1.25rem; font-size: 0.97rem; }
+
+.prose ul, .prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.97rem;
+}
+
+.prose li { margin-bottom: 0.35rem; }
+
+.prose strong { font-weight: 600; }
+.prose em { font-style: italic; }
+
+.prose a { border-bottom: 1px solid var(--border); }
+.prose a:hover { border-color: var(--accent); }
+
+/* Block quote */
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  color: var(--muted);
+  margin: 1.5rem 0;
+  font-style: italic;
+}
+
+/* Inline code */
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: var(--text);
+}
+
+/* Code blocks — highlight.js handles coloring */
+.prose pre {
+  background: #ffffff !important;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border: 1px solid #a4a4a4;  /* ← add this */
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Filename label above code blocks */
+.prose .code-file {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--code-bg);
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 6px 6px 0 0;
+  margin-bottom: -8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* MathJax / KaTeX display block */
+.prose .math-block {
+  overflow-x: auto;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+/* Horizontal rule */
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* =============================================
+   BACK LINK
+   ============================================= */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.back-link:hover { color: var(--accent); }
+
+/* =============================================
+   ABOUT PAGE
+   ============================================= */
+.about-section {
+  padding: 2.5rem 0;
+}
+
+.about-section h1 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  .hero h1 { font-size: 1.8rem; }
+  .post-header h1 { font-size: 1.6rem; }
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fundamental Theorem of Calculus · My Blog</title>
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="../index.html" class="nav-brand">∂ myblog</a>
+      <div class="nav-links">
+        <a href="../index.html">Posts</a>
+        <a href="../about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">← All posts</a>
+
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-date">June 12, 2025</span>
+        <span class="post-tags">
+          <span class="tag">math</span>
+          <span class="tag">calculus</span>
+        </span>
+      </div>
+      <h1>Understanding the Fundamental Theorem of Calculus</h1>
+    </div>
+
+    <div class="prose">
+
+      <p>
+        The Fundamental Theorem of Calculus (FTC) is one of the most beautiful results in all of
+        mathematics. It bridges two seemingly separate ideas — <em>differentiation</em> and
+        <em>integration</em> — and shows they are inverse operations.
+      </p>
+
+      <h2>Part 1 — The Accumulation Function</h2>
+
+      <p>
+        Let $f$ be a continuous function on $[a, b]$. Define the <em>accumulation function</em>:
+      </p>
+
+      <div class="math-block">
+        $$F(x) = \int_a^x f(t)\, dt$$
+      </div>
+
+      <p>
+        Then $F$ is differentiable on $(a, b)$, and:
+      </p>
+
+      <div class="math-block">
+        $$F'(x) = f(x)$$
+      </div>
+
+      <p>
+        In other words, if you integrate $f$ up to $x$ and then differentiate, you get $f(x)$ back.
+        Differentiation undoes integration.
+      </p>
+
+      <h2>Part 2 — The Evaluation Theorem</h2>
+
+      <p>
+        If $F$ is <em>any</em> antiderivative of $f$ (i.e. $F' = f$), then:
+      </p>
+
+      <div class="math-block">
+        $$\int_a^b f(x)\, dx = F(b) - F(a)$$
+      </div>
+
+      <p>
+        This is the workhorse you use every time you evaluate a definite integral.
+      </p>
+
+      <h2>A Worked Example</h2>
+
+      <p>Compute $\displaystyle\int_0^3 x^2\, dx$.</p>
+
+      <p>
+        We need an antiderivative of $f(x) = x^2$. By the power rule, $F(x) = \dfrac{x^3}{3}$.
+        Applying Part 2:
+      </p>
+
+      <div class="math-block">
+        $$\int_0^3 x^2\, dx = F(3) - F(0) = \frac{27}{3} - 0 = 9$$
+      </div>
+
+      <h2>Why the Two Parts Are Inverses</h2>
+
+      <p>
+        Part 1 says $\dfrac{d}{dx}\displaystyle\int_a^x f(t)\,dt = f(x)$ — differentiate an
+        integral and you recover the integrand.
+      </p>
+
+      <p>
+        Part 2 says $\displaystyle\int_a^b F'(x)\,dx = F(b) - F(a)$ — integrate a derivative and
+        you get a net change. These are the two sides of the same coin.
+      </p>
+
+      <blockquote>
+        The FTC is the reason calculus is useful: it lets us compute continuous sums (areas, lengths,
+        volumes) by finding antiderivatives algebraically, instead of taking limits of Riemann sums.
+      </blockquote>
+
+      <hr />
+
+      <p>
+        Next up: we'll use the FTC to derive the formula for arc length of a curve.
+      </p>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Built with plain HTML · Hosted on GitHub Pages</p>
+  </footer>
+
+</body>
+</html>
